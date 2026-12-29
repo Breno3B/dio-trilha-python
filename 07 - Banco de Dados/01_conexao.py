@@ -43,14 +43,21 @@ def remover_cliente(conexao, cursor, id_cliente):
 
 
 def inserir_varios_clientes(conexao, cursor, clientes):
-    for cliente in clientes:
-        cursor.execute("INSERT INTO clientes (nome, email) VALUES (?, ?)", cliente)
+    cursor.executemany("INSERT INTO clientes (nome, email) VALUES (?, ?)", clientes)
     conexao.commit()
 
 def remover_todos_clientes(conexao, cursor):
     cursor.execute("DELETE FROM clientes")
     conexao.commit()
 
+def recuperar_cliente(cursor, id):
+    cursor.execute("SELECT * FROM clientes WHERE id = ?", (id,))
+    return cursor.fetchone()
+
+def recuperar_todos_clientes(cursor):
+    cursor.execute("SELECT * FROM clientes ORDER BY nome")
+    return cursor.fetchall()
+                   
 
 criar_tabela(conexao, cursor)
 
@@ -63,3 +70,9 @@ criar_tabela(conexao, cursor)
 # inserir_varios_clientes(conexao, cursor, lista_clientes)
 
 # remover_todos_clientes(conexao, cursor)
+
+cliente = recuperar_cliente(cursor, 11)
+print(cliente)
+
+clientes = recuperar_todos_clientes(cursor)
+print(clientes)
