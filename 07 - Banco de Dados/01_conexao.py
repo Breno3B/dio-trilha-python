@@ -47,13 +47,19 @@ def inserir_varios_clientes(conexao, cursor, clientes):
         cursor.execute("INSERT INTO clientes (nome, email) VALUES (?, ?)", cliente)
     conexao.commit()
 
+def remover_todos_clientes(conexao, cursor):
+    cursor.execute("DELETE FROM clientes")
+    conexao.commit()
 
-# criar_tabela(conexao, cursor)
 
-# inserir_cliente(conexao, cursor)
+criar_tabela(conexao, cursor)
 
-# atualizar_cliente(conexao, cursor, 1, "Breno", "breno@gmail.com")
+# inserir_cliente(conexao, cursor, "Breno Rodrigues", "breno@gmail.com")
 
-# remover_cliente(conexao, cursor, 1)
+# atualizar_cliente(conexao, cursor, 10, "Breno", "brenorm@gmail.com")
 
-inserir_varios_clientes(conexao, cursor, lista_clientes)
+# remover_cliente(conexao, cursor, 10)
+
+# inserir_varios_clientes(conexao, cursor, lista_clientes)
+
+# remover_todos_clientes(conexao, cursor)
