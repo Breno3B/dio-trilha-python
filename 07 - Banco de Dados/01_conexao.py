@@ -15,16 +15,16 @@ def criar_tabela(conexao, cursor):
     conexao.commit()
 
 
-clientes = [
-    ("Guilherme", "gui@gmail.com"),
-    ("Maria", "maria@gmail.com"),
-    ("José", "jose@gmail.com"),
+lista_clientes = [
+    ("Guilherme", "gui@gmail.com",),
+    ("Maria", "maria@gmail.com",),
+    ("José", "jose@gmail.com",),
 ]
 
 
-def inserir_clientes(conexao, cursor):
-    for cliente in clientes:
-        cursor.execute("INSERT INTO clientes (nome, email) VALUES (?, ?)", cliente)
+def inserir_cliente(conexao, cursor, nome, email):
+    data = ( nome, email,)
+    cursor.execute("INSERT INTO clientes (nome, email) VALUES (?, ?)", data)
     conexao.commit()
 
 
@@ -38,16 +38,22 @@ def atualizar_cliente(conexao, cursor, id_cliente, novo_nome, novo_email):
 
 def remover_cliente(conexao, cursor, id_cliente):
     data = (id_cliente,)
-    cursor.execute(
-        "DELETE FROM clientes WHERE id = ?", data
-    )
+    cursor.execute("DELETE FROM clientes WHERE id = ?", data)
+    conexao.commit()
+
+
+def inserir_varios_clientes(conexao, cursor, clientes):
+    for cliente in clientes:
+        cursor.execute("INSERT INTO clientes (nome, email) VALUES (?, ?)", cliente)
     conexao.commit()
 
 
 # criar_tabela(conexao, cursor)
 
-# inserir_clientes(conexao, cursor)
+# inserir_cliente(conexao, cursor)
 
 # atualizar_cliente(conexao, cursor, 1, "Breno", "breno@gmail.com")
 
-remover_cliente(conexao, cursor, 1)
+# remover_cliente(conexao, cursor, 1)
+
+inserir_varios_clientes(conexao, cursor, lista_clientes)
