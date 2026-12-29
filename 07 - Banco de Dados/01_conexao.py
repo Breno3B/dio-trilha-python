@@ -36,8 +36,18 @@ def atualizar_cliente(conexao, cursor, id_cliente, novo_nome, novo_email):
     conexao.commit()
 
 
+def remover_cliente(conexao, cursor, id_cliente):
+    data = (id_cliente,)
+    cursor.execute(
+        "DELETE FROM clientes WHERE id = ?", data
+    )
+    conexao.commit()
+
+
 # criar_tabela(conexao, cursor)
 
 # inserir_clientes(conexao, cursor)
 
-atualizar_cliente(conexao, cursor, 1, "Breno", "breno@gmail.com")
+# atualizar_cliente(conexao, cursor, 1, "Breno", "breno@gmail.com")
+
+remover_cliente(conexao, cursor, 1)
