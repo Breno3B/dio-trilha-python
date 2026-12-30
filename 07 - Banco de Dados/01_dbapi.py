@@ -7,6 +7,9 @@ conexao = sqlite3.connect(ROOT_PATH / "meu_banco.db")
 
 cursor = conexao.cursor()
 
+cursor.row_factory = sqlite3.Row
+
+
 
 def criar_tabela(conexao, cursor):
     cursor.execute(
@@ -57,7 +60,6 @@ def recuperar_cliente(cursor, id):
 def recuperar_todos_clientes(cursor):
     cursor.execute("SELECT * FROM clientes ORDER BY nome")
     return cursor.fetchall()
-                   
 
 criar_tabela(conexao, cursor)
 
@@ -72,7 +74,7 @@ criar_tabela(conexao, cursor)
 # remover_todos_clientes(conexao, cursor)
 
 cliente = recuperar_cliente(cursor, 11)
-print(cliente)
+print(cliente["id"])
 
 clientes = recuperar_todos_clientes(cursor)
-print(clientes)
+print(clientes[0]["nome"])
